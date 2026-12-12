@@ -1,7 +1,7 @@
 [project]
 name = "rag-practice"
 version = "0.1.0"
-description = ""
+description = "Terminal hybrid RAG and evaluation for the practice corpus"
 authors = [
     {name = "OlegRMW",email = "zagudpev@mail.ru"}
 ]
@@ -15,9 +15,15 @@ dependencies = [
     "evaluate (>=0.4.6,<0.5.0)",
     "rouge-score (>=0.1.2,<0.2.0)",
     "sacrebleu (>=2.6.0,<3.0.0)",
-    "langchain-ollama (>=1.2.0,<2.0.0)"
+    "langchain-ollama (>=1.2.0,<2.0.0)",
+    "langchain-core (>=1.9.1,<2.0.0)",
+    "langgraph (>=1.0,<2.0)",
+    "qdrant-client (>=1.17,<1.18)",
+    "bm25s (>=0.2.14,<1.0)"
 ]
 
+[project.scripts]
+rag-practice = "rag_practice.cli:main"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
@@ -25,5 +31,9 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "ipykernel (>=7.4.0,<8.0.0)"
+    "ipykernel (>=7.4.0,<8.0.0)",
+    "pytest (>=8.0,<10.0)"
 ]
+
+[tool.poetry]
+include = [{path = "data/*.json", format = ["sdist", "wheel"]}]
