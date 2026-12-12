@@ -4,6 +4,10 @@
 
 ## Результаты экспериментов
 
+### LLM-as-Judge
+2 модели: gpt-oss-120b и gpt-oss-20b
+4 метрики: Correctness, Faithfulness, Relevance, Completeness средние по 2 судьям 
+
 ### Ноутбуки
 
 Сначала были проведены эксперименты: 
